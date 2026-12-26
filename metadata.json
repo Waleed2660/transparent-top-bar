@@ -6,9 +6,6 @@
   "shell-version": [
     "50"
   ],
-  "session-modes": [
-    "user"
-  ],
   "settings-schema": "org.gnome.shell.extensions.transparent-top-bar",
-  "version": 2
+  "version": 3
 }

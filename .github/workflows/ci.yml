@@ -19,10 +19,16 @@ jobs:
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             ca-certificates python3 gjs gir1.2-adw-1 gir1.2-gtk-4.0 libglib2.0-bin \
-            gnome-shell xvfb xauth
+            gnome-shell xvfb xauth python3-venv
       - uses: actions/checkout@v7
       - name: Test and package
         run: xvfb-run -a python3 tests/run.py --preferences --dist dist
+      - name: Lint package with shexli (EGO review checks)
+        run: |
+          python3 -m venv /tmp/shexli
+          /tmp/shexli/bin/pip install -q shexli
+          /tmp/shexli/bin/shexli dist/*.shell-extension.zip | tee /tmp/shexli.txt
+          grep -q '(0 findings' /tmp/shexli.txt
       - uses: actions/upload-artifact@v7
         with:
           name: extension

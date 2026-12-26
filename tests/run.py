@@ -26,7 +26,7 @@ def main():
     metadata = json.loads((ROOT / "metadata.json").read_text())
     assert metadata["uuid"] == UUID
     assert metadata["shell-version"] == ["50"], "Do not claim untested GNOME majors"
-    assert metadata["session-modes"] == ["user"], "Do not enable lock-screen changes"
+    assert "session-modes" not in metadata, "User mode only; EGO wants the default omitted"
     css = (ROOT / "stylesheet.css").read_text()
     assert "#panel.transparent-top-bar:overview" in css
     assert "background-color: transparent;" in css
