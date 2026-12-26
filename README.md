@@ -5,6 +5,8 @@ A lightweight GNOME Shell extension that makes the top bar transparent, with an 
 
 Built for **Ubuntu 26.04 / GNOME Shell 50**. No dependencies, no blur, no polling.
 
+![Transparent top bar on Ubuntu 26.04](docs/screenshot.jpg)
+
 ## Features
 
 - **Fully transparent** top bar by default, including in the overview
