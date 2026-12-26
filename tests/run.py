@@ -4,6 +4,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -26,6 +27,8 @@ def main():
     metadata = json.loads((ROOT / "metadata.json").read_text())
     assert metadata["uuid"] == UUID
     assert metadata["shell-version"] == ["50"], "Do not claim untested GNOME majors"
+    assert isinstance(metadata["version"], int), "version must be a whole number"
+    assert re.fullmatch(r"\d+\.\d+\.\d+", metadata["version-name"]), "version-name must be MAJOR.MINOR.PATCH"
     assert "session-modes" not in metadata, "User mode only; EGO wants the default omitted"
     css = (ROOT / "stylesheet.css").read_text()
     assert "#panel.transparent-top-bar:overview" in css

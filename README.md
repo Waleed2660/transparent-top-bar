@@ -70,11 +70,14 @@ settings schema and the packaged bundle. Your desktop settings are not touched.
 
 ### Releasing
 
-1. Bump `version` in `metadata.json` (EGO requires a higher number for every upload).
+Releases use [semantic versioning](https://semver.org) (`MAJOR.MINOR.PATCH`).
+
+1. In `metadata.json`, set `version-name` to the new semantic version and increase the
+   whole-number `version` by one.
 2. Commit, tag and push:
 
    ```sh
-   git tag v3 && git push origin main v3
+   git tag v1.0.1 && git push origin main v1.0.1
    ```
 
 The **Release** workflow tests and packages the extension, then publishes a GitHub release
