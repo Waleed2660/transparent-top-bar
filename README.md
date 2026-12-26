@@ -1,7 +1,13 @@
-# Transparent Top Bar
+<p align="center">
+  <img src="docs/logo.png" alt="Transparent Top Bar logo" width="160">
+</p>
 
-A lightweight GNOME Shell extension that makes the top bar transparent, with an optional
-**adaptive mode** that turns it solid when a window touches it.
+<h1 align="center">Transparent Top Bar</h1>
+
+<p align="center">
+  A lightweight GNOME Shell extension that makes the top bar transparent, with an optional
+  <b>adaptive mode</b> that turns it solid when a window touches it.
+</p>
 
 Built for **Ubuntu 26.04 / GNOME Shell 50**. No dependencies, no blur, no polling.
 
