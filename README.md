@@ -1,8 +1,7 @@
-<p align="center">
-  <img src="docs/logo.png" alt="Transparent Top Bar logo" width="160">
-</p>
-
-<h1 align="center">Transparent Top Bar</h1>
+<h1 align="center">
+  <img src="docs/logo.png" alt="" width="44" align="center">
+  Transparent Top Bar
+</h1>
 
 <p align="center">
   A lightweight GNOME Shell extension that makes the top bar transparent, with an optional
