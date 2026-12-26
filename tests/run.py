@@ -21,6 +21,7 @@ def run(*args, env=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--preferences", action="store_true")
+    parser.add_argument("--dist", type=Path, help="copy the verified package into this directory")
     args = parser.parse_args()
     metadata = json.loads((ROOT / "metadata.json").read_text())
     assert metadata["uuid"] == UUID
@@ -74,6 +75,9 @@ def main():
                 assert name in files, f"Package is missing {name}"
             assert not any(name.startswith(("tests/", "dist/")) for name in files)
             assert json.loads(bundle.read("metadata.json")) == metadata
+        if args.dist:
+            args.dist.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(work / f"{UUID}.shell-extension.zip", args.dist)
     print("PASS: strict schema, conservative metadata, CSS preset values and installable package")
 
 

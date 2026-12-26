@@ -68,6 +68,19 @@ The tests use only Python, GJS and the GLib tools shipped with GNOME. They check
 lifecycle with mocked Shell objects, the real GTK/libadwaita settings window, the
 settings schema and the packaged bundle. Your desktop settings are not touched.
 
+### Releasing
+
+1. Bump `version` in `metadata.json` (EGO requires a higher number for every upload).
+2. Commit, tag and push:
+
+   ```sh
+   git tag v3 && git push origin main v3
+   ```
+
+The **Release** workflow tests and packages the extension, then publishes a GitHub release
+with the zip. If the `EGO_USERNAME` and `EGO_PASSWORD` repository secrets are set, it also
+uploads the zip to [extensions.gnome.org](https://extensions.gnome.org) for review.
+
 ## License
 
 [MIT](LICENSE)
