@@ -1,6 +1,8 @@
 <h1 align="center">
-  <img src="docs/logo.png" alt="" width="44" align="center">
-  Transparent Top Bar
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.png">
+    <img src="docs/banner-light.png" alt="Transparent Top Bar" width="520">
+  </picture>
 </h1>
 
 <p align="center">
