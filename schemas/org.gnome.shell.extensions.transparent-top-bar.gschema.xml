@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.transparent-top-bar" path="/org/gnome/shell/extensions/transparent-top-bar/">
+    <key name="background-color" type="s">
+      <default>'#000000'</default>
+      <summary>Top bar background color</summary>
+      <description>Hex color in #rrggbb form. Invalid values fall back to black.</description>
+    </key>
+    <key name="opacity" type="i">
+      <range min="0" max="100"/>
+      <default>0</default>
+      <summary>Background opacity</summary>
+      <description>Opacity of the top bar background in percent. 0 is fully transparent.</description>
+    </key>
+    <key name="adaptive" type="b">
+      <default>false</default>
+      <summary>Become solid when a window touches the top bar</summary>
+      <description>When enabled, the top bar uses the adaptive opacity whenever a visible window on the primary monitor reaches it, such as a maximized window.</description>
+    </key>
+    <key name="adaptive-opacity" type="i">
+      <range min="0" max="100"/>
+      <default>100</default>
+      <summary>Opacity while a window touches the top bar</summary>
+      <description>Background opacity in percent used by adaptive mode.</description>
+    </key>
+    <key name="text-shadow" type="b">
+      <default>false</default>
+      <summary>Text and icon shadow</summary>
+      <description>Add a subtle shadow behind top bar text and icons to improve readability on bright wallpapers.</description>
+    </key>
+    <key name="transition-duration" type="i">
+      <range min="0" max="1000"/>
+      <default>250</default>
+      <summary>Fade duration</summary>
+      <description>Duration in milliseconds of background changes. 0 disables the animation.</description>
+    </key>
+  </schema>
+</schemalist>

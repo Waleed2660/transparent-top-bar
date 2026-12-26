@@ -1,0 +1,14 @@
+{
+  "uuid": "transparent-top-bar@waleed2660.github.io",
+  "name": "Transparent Top Bar",
+  "description": "Transparent or tinted top bar with optional adaptive mode that turns solid when a window touches it. Includes color, opacity, text shadow and fade settings.",
+  "url": "https://github.com/Waleed2660/transparent-top-bar",
+  "shell-version": [
+    "50"
+  ],
+  "session-modes": [
+    "user"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.transparent-top-bar",
+  "version": 2
+}

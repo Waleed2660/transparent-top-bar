@@ -1,0 +1,73 @@
+# Transparent Top Bar
+
+A lightweight GNOME Shell extension that makes the top bar transparent, with an optional
+**adaptive mode** that turns it solid when a window touches it.
+
+Built for **Ubuntu 26.04 / GNOME Shell 50**. No dependencies, no blur, no polling.
+
+## Features
+
+- **Fully transparent** top bar by default, including in the overview
+- **Custom tint**: choose any color and opacity (0–100%)
+- **Adaptive mode**: solid when a window touches the bar, such as a maximized window,
+  and transparent on an empty desktop
+- **Text and icon shadow** for readability on bright wallpapers
+- **Smooth fades** with an adjustable duration
+- **Reset All** restores this extension's defaults
+- **Clean disable**: the top bar returns exactly to its original look
+
+## Install
+
+From source:
+
+```sh
+git clone https://github.com/Waleed2660/transparent-top-bar.git
+cd transparent-top-bar
+gnome-extensions pack --force --extra-source=LICENSE .
+gnome-extensions install --force transparent-top-bar@waleed2660.github.io.shell-extension.zip
+```
+
+Log out and back in (required on Wayland), then enable it:
+
+```sh
+gnome-extensions enable transparent-top-bar@waleed2660.github.io
+```
+
+## Settings
+
+Open **Extensions → Transparent Top Bar → ⚙**, or run:
+
+```sh
+gnome-extensions prefs transparent-top-bar@waleed2660.github.io
+```
+
+| Page | Setting | Default |
+|---|---|---|
+| Appearance | Color | Black |
+| Appearance | Opacity | 0% (fully transparent) |
+| Appearance | Text and icon shadow | Off |
+| Behavior | Adaptive mode | Off |
+| Behavior | Opacity with a window | 100% |
+| Behavior | Fade duration | 250 ms |
+
+Changes apply instantly. After updating the extension, log out and back in to load the new
+version.
+
+## Compatibility
+
+GNOME Shell **50** only. Other versions are not declared until they have been tested.
+Other extensions that also style the top bar background may conflict.
+
+## Development
+
+```sh
+python3 tests/run.py --preferences
+```
+
+The tests use only Python, GJS and the GLib tools shipped with GNOME. They check the
+lifecycle with mocked Shell objects, the real GTK/libadwaita settings window, the
+settings schema and the packaged bundle. Your desktop settings are not touched.
+
+## License
+
+[MIT](LICENSE)
